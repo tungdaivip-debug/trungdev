@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- === GOOGLE VERIFICATION === -->
+    <meta name="google-site-verification" content="ODqfec9zBizOQBLhR5nC7cq-MQcacZLbRS__OxlEcrw" />
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trường THCS Tiên Hiệp - Hà Nam | Website Chính Thức</title>
+    
+    <!-- === SEO === -->
+    <meta name="description" content="Website chính thức của Trường THCS Tiên Hiệp, Thành phố Phủ Lý, Tỉnh Hà Nam.">
+    <meta name="keywords" content="thcs tiên hiệp, trường thcs tiên hiệp, giáo dục hà nam">
+    <meta name="author" content="Trường THCS Tiên Hiệp">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thcs-tienhiep-hanam.violet.vn/">
+    <meta property="og:title" content="Trường THCS Tiên Hiệp - Hà Nam">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=1171">
+
+    <!-- CSS & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'violet-main': '#1e40af', 
+                        'violet-light': '#3b82f6',
+                        'violet-bg': '#f3f4f6',
+                        'violet-header': '#eef2ff',
+                        'box-header': '#2563eb'
+                    },
+                    fontFamily: {
+                        'sans': ['Roboto', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-image: url('https://subtlepatterns.com/patterns/geometry.png'); font-size: 13px; }
+        /* Desktop Hover Menu */
+        @media (min-width: 768px) {
+            .menu-item:hover .submenu { display: block; }
+        }
+        .box-shadow-custom { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
+        .marquee-container { overflow: hidden; white-space: nowrap; }
+        .marquee-content { display: inline-block; animation: marquee 20s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .modal { transition: opacity 0.25s ease; }
+        body.modal-active { overflow-x: hidden; overflow-y: visible !important; }
+        .admin-panel::-webkit-scrollbar { width: 8px; }
+        .admin-panel::-webkit-scrollbar-track { background: #f1f1f1; }
+        .admin-panel::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        
+        /* Scroll to top button */
+        #scrollTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        #scrollTopBtn:hover { transform: translateY(-3px); box-shadow: 0 6px 8px rgba(0,0,0,0.4); }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen relative">
+
+    <div id="app"></div>
+
+    <!-- BUTTON SCROLL TO TOP -->
+    <button onclick="topFunction()" id="scrollTopBtn" class="bg-blue-600 hover:bg-blue-700 text-white" title="Lên đầu trang">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ADMIN MODAL -->
+    <div id="admin-modal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
+        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50"></div>
+        <div class="modal-container bg-white w-full md:w-11/12 md:max-w-6xl mx-auto rounded shadow-lg z-50 overflow-y-auto max-h-[95vh] flex flex-col h-full md:h-auto">
+            <div class="modal-close absolute top-0 right-0 cursor-pointer flex flex-col items-center mt-4 mr-4 text-white text-sm z-50" onclick="toggleAdminModal()">
+                <svg class="fill-current text-white" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"></path></svg>
+                <span class="text-sm">(Esc)</span>
+            </div>
+            <div class="py-4 text-left px-6 bg-gray-800 text-white flex justify-between items-center shrink-0">
+                <p class="text-xl md:text-2xl font-bold"><i class="fas fa-cogs mr-2"></i>Quản trị (CMS)</p>
+                <button onclick="toggleAdminModal()" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-sm font-bold"><i class="fas fa-times mr-1"></i> Đóng</button>
+            </div>
+            <!-- Chỉnh sửa layout Admin Panel cho Mobile: flex-col trên mobile, flex-row trên desktop -->
+            <div class="flex flex-col md:flex-row h-full admin-panel" style="min-height: 550px;">
+                <div class="w-full md:w-1/5 bg-gray-100 border-r border-gray-300 p-4 flex flex-col gap-2 shrink-0">
+                    <div class="p-3 border-b border-gray-300 mb-2 bg-white rounded shadow-sm">
+                        <label class="flex items-center space-x-2 text-xs cursor-pointer">
+                            <input type="checkbox" id="server-mode-toggle" class="form-checkbox text-blue-600" onchange="toggleServerMode()">
+                            <span id="server-mode-label" class="font-bold text-gray-500">Chế độ: Offline</span>
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-2 md:flex md:flex-col gap-2">
+                        <button onclick="switchAdminTab('dashboard')" class="text-left px-4 py-3 hover:bg-blue-200 rounded font-bold text-gray-700 bg-blue-50 border border-blue-200 shadow-sm transition"><i class="fas fa-tachometer-alt mr-2 text-blue-600"></i>Tổng quan</button>
+                        <button onclick="switchAdminTab('config')" class="text-left px-4 py-3 hover:bg-white rounded font-medium text-gray-600 hover:text-blue-600 transition"><i class="fas fa-tools mr-2"></i>Cấu hình</button>
+                        <button onclick="switchAdminTab('categories')" class="text-left px-4 py-3 hover:bg-white rounded font-medium text-gray-600 hover:text-blue-600 transition"><i class="fas fa-list mr-2"></i>Menu</button>
+                        <button onclick="switchAdminTab('videos')" class="text-left px-4 py-3 hover:bg-white rounded font-medium text-gray-600 hover:text-blue-600 transition"><i class="fas fa-video mr-2"></i>Video</button>
+                        <button onclick="switchAdminTab('news')" class="text-left px-4 py-3 hover:bg-white rounded font-medium text-gray-600 hover:text-blue-600 transition col-span-2 md:col-span-1"><i class="fas fa-newspaper mr-2"></i>Tin tức</button>
+                    </div>
+                </div>
+                <div class="w-full md:w-4/5 p-4 md:p-6 overflow-y-auto bg-gray-50 flex-grow" id="admin-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let USE_SERVER_API = true; 
+        const API_URL = 'api.php'; 
+
+        const defaultDB = {
+            config: {
+                schoolName: "Trường THCS Tiên Hiệp",
+                address: "Xã Tiên Hiệp - Thành phố Phủ Lý - Tỉnh Hà Nam",
+                phone: "03513.691.268",
+                email: "c2tienhiep.hanam@moet.edu.vn",
+                bannerText: "Tiên học lễ - Hậu học văn",
+                principal: "Trần Văn Lập",
+                footerInfo: "Bản quyền thuộc về Trường THCS Tiên Hiệp",
+                marqueeText: "Chào mừng quý thầy cô và các em học sinh ghé thăm Website...",
+                governingBody: "Phòng Giáo dục và Đào tạo TP Phủ Lý",
+                platformInfo: "Hệ thống giáo dục Violet.vn",
+                videoUrl: "https://www.youtube.com/watch?v=Hu3Q7L_5j-0",
+                headerBackground: "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=1171",
+                videoList: JSON.stringify([
+                    {title: "Giới thiệu trường THCS Tiên Hiệp", url: "https://www.youtube.com/watch?v=Hu3Q7L_5j-0"}
+                ])
+            },
+            categories: [
+                { id: 2, name: "TIN TỨC - SỰ KIỆN", parent: "ROOT" },
+                { id: 3, name: "BÀI GIẢNG ĐIỆN TỬ", parent: "Tài nguyên" },
+                { id: 4, name: "ĐỀ THI - KIỂM TRA", parent: "Tài nguyên" },
+                { id: 5, name: "TƯ LIỆU GIÁO DỤC", parent: "Tài nguyên" }
+            ],
+            news: [
+                { 
+                    id: 1, 
+                    title: "Lễ khai giảng năm học mới 2024 - 2025 tưng bừng phấn khởi", 
+                    image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=300", 
+                    summary: "Hòa chung không khí tưng bừng của cả nước, sáng ngày 5/9, thầy và trò trường THCS Tiên Hiệp long trọng tổ chức lễ khai giảng...", 
+                    content: "Hòa chung không khí tưng bừng của cả nước, sáng ngày 5/9, thầy và trò trường THCS Tiên Hiệp long trọng tổ chức lễ khai giảng năm học mới với quyết tâm thi đua dạy tốt - học tốt. Buổi lễ diễn ra trong không khí trang trọng với sự tham gia của các cấp lãnh đạo, phụ huynh và toàn thể học sinh.", 
+                    date: "05/09/2024", 
+                    views: 205, 
+                    categoryId: 2, 
+                    document: null, 
+                    isFeatured: 1, 
+                    link: "" 
+                }
+            ],
+            user: { isLoggedIn: false, username: "" }
+        };
+
+        let db = defaultDB;
+        let editingNewsId = null;
+        let currentCategoryId = null;
+        let currentNewsId = null;
+        let adminSearchQuery = "";
+
+        // --- SCROLL TO TOP LOGIC ---
+        window.onscroll = function() { scrollFunction() };
+        function scrollFunction() {
+            const btn = document.getElementById("scrollTopBtn");
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        }
+        function topFunction() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        async function initApp() {
+            const toggle = document.getElementById('server-mode-toggle');
+            if(toggle) { toggle.checked = USE_SERVER_API; updateModeLabel(); }
+
+            if (USE_SERVER_API) {
+                try {
+                    const response = await fetch(API_URL + '?action=get_all');
+                    if (!response.ok) throw new Error('Err');
+                    const serverData = await response.json();
+                    if(serverData) {
+                        db.config = serverData.config;
+                        db.categories = serverData.categories;
+                        db.news = serverData.news;
+                        db.user = serverData.user;
+                    }
+                } catch (error) {
+                    USE_SERVER_API = false;
+                    if(toggle) toggle.checked = false;
+                    updateModeLabel();
+                    loadLocalDB();
+                }
+            } else {
+                loadLocalDB();
+            }
+            renderApp();
+        }
+
+        function loadLocalDB() {
+            const savedDB = JSON.parse(localStorage.getItem('tienhiep_db'));
+            if (savedDB) db = { ...savedDB, config: { ...defaultDB.config, ...savedDB.config } };
+            else db = defaultDB;
+        }
+
+        function toggleServerMode() {
+            const toggle = document.getElementById('server-mode-toggle');
+            USE_SERVER_API = toggle.checked;
+            updateModeLabel();
+            initApp();
+        }
+
+        function updateModeLabel() {
+            const label = document.getElementById('server-mode-label');
+            if(label) {
+                label.innerText = USE_SERVER_API ? "Chế độ: Database (Online)" : "Chế độ: Demo (Offline)";
+                label.className = USE_SERVER_API ? "font-bold text-green-600" : "font-bold text-gray-500";
+            }
+        }
+
+        function viewCategory(id) {
+            currentCategoryId = id;
+            currentNewsId = null;
+            renderApp();
+            const mainContent = document.getElementById('main-content-area');
+            if(mainContent) mainContent.scrollIntoView({ behavior: 'smooth' });
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        function viewNews(id) {
+            currentNewsId = id;
+            renderApp();
+            const mainContent = document.getElementById('main-content-area');
+            if(mainContent) mainContent.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function getYoutubeId(url) {
+            if (!url) return null;
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function renderApp() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                ${renderHeader()} 
+                ${renderMenu()} 
+                ${renderMarquee()}
+                <div class="container mx-auto max-w-6xl mt-4 grid grid-cols-12 gap-4 pb-8 px-2 md:px-0">
+                    <div class="col-span-12 md:col-span-3 space-y-4">
+                        ${renderLoginBox()}
+                        ${renderSidebarCategories()}
+                        ${renderStatistics()}
+                        ${renderLinks()}
+                    </div>
+                    <div class="col-span-12 md:col-span-6 space-y-4" id="main-content-area">${renderMainContent()}</div>
+                    <div class="col-span-12 md:col-span-3 space-y-4">
+                        ${renderPrincipal()} ${renderVideo()} ${renderCalendar()} ${renderGallery()}
+                    </div>
+                </div>
+                ${renderFooter()}
+            `;
+            updateDate();
+        }
+
+        function renderHeader() { 
+            const bgImage = db.config.headerBackground || 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?q=80&w=1171';
+            return `
+            <div class="bg-gray-800 text-white text-xs py-1">
+                <div class="container mx-auto px-4 flex justify-between items-center max-w-6xl">
+                    <div class="flex items-center">
+                        <span class="mr-4 cursor-pointer hidden md:inline" onclick="viewCategory(null)"><i class="fas fa-home mr-1"></i>Trang chủ</span>
+                        <span class="mr-4 hidden md:inline">Thành viên</span>
+                        <span class="text-green-400 font-bold ml-0 md:ml-2"><i class="fas fa-shield-alt mr-1"></i>${USE_SERVER_API ? 'Connected SQL' : 'Local Mode'}</span>
+                    </div>
+                    <div><span id="current-date"></span></div>
+                </div>
+            </div>
+            <div class="bg-white shadow-md">
+                <div class="container mx-auto max-w-6xl relative">
+                    <div class="h-24 md:h-40 bg-gradient-to-r from-blue-800 to-blue-400 w-full flex items-center justify-center text-white relative overflow-hidden group">
+                        <img src="${bgImage}" class="absolute inset-0 w-full h-full object-cover opacity-30" fetchpriority="high" onerror="this.src='https://via.placeholder.com/1200x300?text=Header+Image'">
+                        <div class="relative z-10 text-center px-2">
+                            <h1 class="text-lg md:text-3xl font-bold uppercase text-yellow-300 drop-shadow-md font-serif line-clamp-2 md:line-clamp-none">${db.config.schoolName}</h1>
+                            <p class="text-xs md:text-lg mt-1 font-semibold hidden md:block">${db.config.address}</p>
+                            <p class="text-[10px] md:text-sm mt-1 md:mt-2 italic">"${db.config.bannerText}"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>`; 
+        }
+
+        function renderMenu() { 
+            // Tách biệt menu Desktop (flex row) và Mobile (hamburger + vertical list)
+            return `
+            <div class="bg-violet-main border-b-4 border-yellow-500 sticky top-0 z-40">
+                <div class="container mx-auto max-w-6xl">
+                    <nav class="flex justify-between items-center">
+                        <!-- Mobile Hamburger Button -->
+                        <div class="md:hidden p-3 text-white font-bold cursor-pointer select-none flex items-center w-full justify-between" onclick="toggleMobileMenu()">
+                            <span><i class="fas fa-bars mr-2"></i> DANH MỤC</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+
+                        <!-- Desktop Menu -->
+                        <ul class="hidden md:flex text-white font-bold text-sm w-full">
+                            <li class="px-4 py-3 hover:bg-blue-700 cursor-pointer border-r border-blue-600" onclick="viewCategory(null)"><i class="fas fa-home"></i></li>
+                            <li class="px-4 py-3 hover:bg-blue-700 cursor-pointer border-r border-blue-600 relative group menu-item">
+                                Giới thiệu
+                                <ul class="submenu hidden absolute top-full left-0 bg-white text-gray-800 border shadow-lg w-56 z-50 font-normal">
+                                    ${db.categories.filter(c => c.parent === 'Giới thiệu').map(c => `<li class="px-4 py-2 hover:bg-gray-100 border-b" onclick="viewCategory(${c.id})">${c.name}</li>`).join('')}
+                                </ul>
+                            </li>
+                            ${db.categories.filter(c => c.parent === 'ROOT').map(c => `<li class="px-4 py-3 hover:bg-blue-700 cursor-pointer border-r border-blue-600" onclick="viewCategory(${c.id})">${c.name}</li>`).join('')}
+                            <li class="px-4 py-3 hover:bg-blue-700 cursor-pointer border-r border-blue-600 group relative menu-item">
+                                Tài nguyên
+                                <ul class="submenu hidden absolute top-full left-0 bg-white text-gray-800 border shadow-lg w-56 z-50 font-normal">
+                                    ${db.categories.filter(c => c.parent === 'Tài nguyên').map(c => `<li class="px-4 py-2 hover:bg-gray-100 border-b" onclick="viewCategory(${c.id})">${c.name}</li>`).join('')}
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <!-- Mobile Menu Dropdown (Hidden by default) -->
+                <div id="mobile-menu" class="hidden md:hidden bg-blue-800 text-white border-t border-blue-700">
+                    <ul class="flex flex-col text-sm">
+                        <li class="px-4 py-3 border-b border-blue-700 hover:bg-blue-700" onclick="viewCategory(null)"><i class="fas fa-home mr-2"></i>Trang chủ</li>
+                        <li class="px-4 py-2 bg-blue-900 font-bold text-yellow-300">Giới thiệu</li>
+                        ${db.categories.filter(c => c.parent === 'Giới thiệu').map(c => `<li class="pl-8 pr-4 py-2 border-b border-blue-700 hover:bg-blue-700" onclick="viewCategory(${c.id})"><i class="fas fa-angle-right mr-1"></i> ${c.name}</li>`).join('')}
+                        <li class="px-4 py-2 bg-blue-900 font-bold text-yellow-300">Danh mục chính</li>
+                        ${db.categories.filter(c => c.parent === 'ROOT').map(c => `<li class="px-4 py-3 border-b border-blue-700 hover:bg-blue-700" onclick="viewCategory(${c.id})">${c.name}</li>`).join('')}
+                        <li class="px-4 py-2 bg-blue-900 font-bold text-yellow-300">Tài nguyên</li>
+                        ${db.categories.filter(c => c.parent === 'Tài nguyên').map(c => `<li class="pl-8 pr-4 py-2 border-b border-blue-700 hover:bg-blue-700" onclick="viewCategory(${c.id})"><i class="fas fa-angle-right mr-1"></i> ${c.name}</li>`).join('')}
+                    </ul>
+                </div>
+            </div>`; 
+        }
+
+        function renderMarquee() { return `<div class="bg-white border-b border-gray-300 py-1"><div class="container mx-auto max-w-6xl flex text-xs"><span class="font-bold text-red-600 px-2 whitespace-nowrap"><i class="fas fa-bell"></i> <span class="hidden md:inline">THÔNG BÁO:</span></span><div class="marquee-container w-full overflow-hidden text-blue-800"><div class="marquee-content">${db.config.marqueeText}</div></div></div></div>`; }
+        
+        function renderLoginBox() { 
+            if (db.user.isLoggedIn) return `<div class="bg-white border border-blue-300 box-shadow-custom rounded-t-md overflow-hidden"><div class="bg-blue-700 text-white font-bold px-3 py-2 text-sm uppercase flex justify-between"><span><i class="fas fa-user-circle mr-2"></i> Tài khoản</span></div><div class="p-3 text-center space-y-3"><p class="font-bold text-blue-800 text-sm">Xin chào, ${db.user.username}</p><button onclick="toggleAdminModal()" class="w-full bg-green-600 hover:bg-green-700 text-white text-xs font-bold py-2 rounded">Quản trị</button><button onclick="handleLogout()" class="w-full bg-red-500 hover:bg-red-600 text-white text-xs font-bold py-1.5 rounded">Đăng xuất</button></div></div>`; 
+            return `<div class="bg-white border border-blue-300 box-shadow-custom rounded-t-md overflow-hidden"><div class="bg-blue-700 text-white font-bold px-3 py-2 text-sm uppercase flex justify-between"><span><i class="fas fa-user-circle mr-2"></i> Đăng nhập</span></div><div class="p-3"><form onsubmit="handleLogin(event)" class="space-y-2"><input type="text" id="username" placeholder="User: admin" class="w-full border px-2 py-1 text-sm"><input type="password" id="password" placeholder="Pass: pass" class="w-full border px-2 py-1 text-sm"><button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-1.5 rounded">Đăng nhập</button></form></div></div>`; 
+        }
+        
+        function renderMainContent() { 
+            let html = '';
+
+            // CHI TIẾT BÀI VIẾT
+            if (currentNewsId !== null) {
+                const n = db.news.find(x => x.id == currentNewsId);
+                if (n) {
+                    const category = db.categories.find(c => c.id == n.categoryId);
+                    const catName = category ? category.name : 'Tin tức';
+                    
+                    html = `
+                    <div class="bg-white border border-gray-200 box-shadow-custom p-3 md:p-5 mb-4">
+                        <div class="border-b border-gray-200 pb-3 mb-4">
+                            <h2 class="text-blue-800 font-bold text-lg md:text-xl leading-tight mb-2">${n.title}</h2>
+                            <div class="text-xs text-gray-500 flex flex-wrap items-center gap-2 md:gap-3">
+                                <span><i class="far fa-clock"></i> ${n.date || n.created_date}</span>
+                                <span class="bg-gray-100 px-2 py-0.5 rounded text-gray-600"><i class="fas fa-folder-open"></i> ${catName}</span>
+                                <span><i class="fas fa-eye"></i> ${n.views || 0} lượt xem</span>
+                            </div>
+                        </div>
+                        
+                        <div class="article-content text-gray-800 text-sm leading-relaxed space-y-4">
+                            <p class="font-bold text-gray-900 italic">${n.summary}</p>
+                            
+                            ${n.image && n.image.trim() !== '' ? `<div class="my-4 text-center"><img src="${n.image}" loading="lazy" class="max-w-full h-auto mx-auto border p-1 shadow-sm" onerror="this.style.display='none'"></div>` : ''}
+                            
+                            <div class="whitespace-pre-line text-justify">${n.content || 'Nội dung chi tiết đang được cập nhật...'}</div>
+                            
+                            ${n.link ? `<div class="mt-4 p-3 bg-gray-50 border border-gray-200 rounded"><p class="font-bold text-gray-700 text-xs mb-1">Liên kết ngoài:</p><a href="${n.link}" target="_blank" class="text-blue-600 hover:underline break-all text-sm"><i class="fas fa-external-link-alt mr-1"></i> ${n.link}</a></div>` : ''}
+
+                            ${n.document ? `<div class="mt-6 p-3 bg-blue-50 border border-blue-100 rounded flex items-center"><i class="fas fa-file-download text-2xl text-blue-600 mr-3"></i><div><p class="font-bold text-blue-800 text-xs uppercase">Tài liệu đính kèm:</p><a href="${n.document}" download class="text-blue-600 hover:underline text-sm font-medium truncate block max-w-xs">Bấm vào đây để tải về</a></div></div>` : ''}
+                        </div>
+                        <div class="mt-8 pt-4 border-t border-gray-200 flex justify-between"><button onclick="viewCategory(${n.categoryId})" class="text-blue-600 hover:underline text-xs font-bold"><i class="fas fa-arrow-left"></i> Quay lại danh mục</button><button onclick="viewCategory(null)" class="text-blue-600 hover:underline text-xs font-bold">Về trang chủ <i class="fas fa-home"></i></button></div>
+                    </div>`;
+                    return html;
+                } else {
+                    return `<div class="bg-white p-4 text-center text-red-500">Bài viết không tồn tại. <br> <a href="#" onclick="viewCategory(null)" class="text-blue-500 underline">Về trang chủ</a></div>`;
+                }
+            }
+            
+            // TRANG CHỦ
+            if (currentCategoryId === null) {
+                const displayCats = db.categories.filter(c => c.parent !== 'Giới thiệu');
+                displayCats.forEach(cat => {
+                    const posts = db.news.filter(n => n.categoryId == cat.id).slice(0, 3);
+                    const count = db.news.filter(n => n.categoryId == cat.id).length;
+                    if (count > 0) { 
+                        html += `
+                        <div class="bg-white border border-gray-200 box-shadow-custom p-4 mb-4">
+                            <div class="flex justify-between items-center border-b border-gray-300 pb-1 mb-3">
+                                <h2 class="text-blue-700 font-bold text-sm uppercase">
+                                    <a href="#" onclick="viewCategory(${cat.id})" class="hover:text-blue-500">${cat.name}</a> 
+                                    <span class="text-gray-500 font-normal normal-case">(${count} bài)</span>
+                                </h2>
+                                <div class="text-xs text-blue-500"><a href="#" onclick="viewCategory(${cat.id})" class="hover:underline">Xem tất cả</a>${db.user.isLoggedIn ? ` | <a href="#" onclick="toggleAdminModal(); switchAdminTab('news');" class="hover:underline">Đưa bài lên</a>` : ''}</div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                ${posts.map(n => {
+                                    const hasImg = n.image && n.image.trim() !== '';
+                                    if (hasImg) {
+                                        return `<div class="flex flex-col items-center text-center group cursor-pointer" onclick="viewNews(${n.id})"><div class="w-full h-32 border border-gray-300 p-1 mb-2 overflow-hidden bg-white shadow-sm group-hover:shadow-md transition"><img src="${n.image}" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'"></div><a href="#" onclick="viewNews(${n.id})" class="text-blue-800 font-bold text-xs hover:underline leading-tight line-clamp-2 h-8 overflow-hidden">${n.title}</a></div>`;
+                                    } else {
+                                        return `<div class="flex flex-col items-center text-center group cursor-pointer" onclick="viewNews(${n.id})"><div class="w-full h-32 border border-gray-300 p-3 mb-2 overflow-hidden bg-blue-50 shadow-sm group-hover:shadow-md transition flex flex-col justify-center items-center"><i class="fas fa-file-alt text-blue-300 text-3xl mb-2"></i><p class="text-[10px] text-gray-500 line-clamp-3 leading-tight italic">${n.summary || 'Nội dung bài viết...'}</p></div><a href="#" onclick="viewNews(${n.id})" class="text-blue-800 font-bold text-xs hover:underline leading-tight line-clamp-2 h-8 overflow-hidden">${n.title}</a></div>`;
+                                    }
+                                }).join('')}
+                            </div>
+                        </div>`;
+                    }
+                });
+                if (html === '') html = `<div class="bg-white p-4 text-center text-gray-500">Chưa có dữ liệu bài viết. Hãy vào trang quản trị để đăng bài.</div>`;
+                return html;
+            }
+
+            // TRANG DANH MỤC
+            const category = db.categories.find(c => c.id == currentCategoryId);
+            const catName = category ? category.name : 'Danh mục';
+            const catNews = db.news.filter(n => n.categoryId == currentCategoryId);
+
+            html += `<div class="bg-white border border-gray-200 box-shadow-custom p-4 mb-4"><h2 class="text-blue-700 font-bold text-lg border-b border-gray-300 pb-1 mb-3 uppercase flex items-center"><i class="fas fa-folder-open mr-2 text-yellow-500"></i> ${catName}</h2>`;
+            if (catNews.length > 0) {
+                html += `<div class="space-y-4">${catNews.map(n => {
+                    const hasImg = n.image && n.image.trim() !== '';
+                    return `<div class="flex flex-col md:flex-row gap-4 border-b border-dotted pb-4 cursor-pointer hover:bg-gray-50 transition p-2 rounded" onclick="viewNews(${n.id})">${hasImg ? `<img src="${n.image}" class="w-full md:w-32 h-24 object-cover border p-1" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">` : `<div class="w-full md:w-32 h-24 border p-1 bg-blue-50 flex items-center justify-center text-blue-300"><i class="fas fa-file-alt text-3xl"></i></div>`}<div class="flex-1"><a href="#" onclick="viewNews(${n.id})" class="text-blue-800 font-bold hover:underline text-base line-clamp-2 md:line-clamp-1">${n.title}</a><p class="text-gray-500 text-xs my-1"><i class="far fa-clock"></i> ${n.date || n.created_date}</p><p class="text-gray-700 text-sm line-clamp-2">${n.summary}</p>${n.document ? `<span class="inline-block mt-2 text-green-600 text-xs"><i class="fas fa-paperclip mr-1"></i> Có tài liệu</span>` : ''}</div></div>`;
+                }).join('')}</div>`;
+            } else { html += `<p class="text-center text-gray-500 py-8 italic">Chưa có bài viết nào trong mục này.</p>`; }
+            html += `</div>`;
+            return html;
+        }
+        
+        function renderSidebarCategories() { return `<div class="bg-white border border-green-300 box-shadow-custom rounded-t-md overflow-hidden hidden md:block"><div class="bg-green-700 text-white font-bold px-3 py-2 text-sm uppercase"><i class="fas fa-bars mr-2"></i> Danh mục</div><ul class="text-sm divide-y divide-gray-100">${db.categories.map(c => `<li class="px-3 py-2 hover:bg-gray-50 cursor-pointer flex items-center" onclick="viewCategory(${c.id})"><i class="fas fa-caret-right text-green-600 mr-2"></i> ${c.name}</li>`).join('')}</ul></div>`; }
+        function renderStatistics() { return `<div class="bg-white border border-gray-300 box-shadow-custom rounded-t-md overflow-hidden"><div class="bg-gray-100 font-bold px-3 py-2 text-sm border-b"><i class="fas fa-chart-bar mr-1"></i> Thống kê</div><div class="p-3 text-xs space-y-1"><div class="flex justify-between"><span>Online:</span><span class="text-red-600 font-bold">15</span></div><div class="flex justify-between"><span>Tổng:</span><span class="text-blue-600 font-bold">1.2M</span></div></div></div>`; }
+        function renderLinks() { return `<div class="bg-white border border-gray-300 box-shadow-custom rounded-t-md overflow-hidden"><div class="bg-gray-100 font-bold px-3 py-2 text-sm border-b"><i class="fas fa-link mr-1"></i> Liên kết</div><div class="p-2"><select class="w-full border text-xs p-1"><option>Bộ Giáo dục & Đào tạo</option></select></div></div>`; }
+        function renderPrincipal() { return `<div class="bg-white border border-yellow-400 box-shadow-custom rounded-t-md overflow-hidden"><div class="bg-yellow-500 text-white font-bold px-3 py-2 text-sm uppercase">Lãnh đạo</div><div class="p-3 text-center"><div class="w-16 h-20 mx-auto bg-gray-200 mb-2 border flex items-center justify-center"><i class="fas fa-user fa-2x text-gray-400"></i></div><p class="font-bold text-blue-800 text-sm">${db.config.principal}</p><p class="text-xs">Hiệu trưởng</p></div></div>`; }
+        
+        function renderVideo() { 
+            let videoUrl = db.config.videoUrl || '';
+            try {
+                const videos = JSON.parse(db.config.videoList || '[]');
+                if (videos.length > 0) videoUrl = videos[0].url;
+            } catch(e){}
+
+            const videoId = getYoutubeId(videoUrl);
+            const embedHtml = videoId 
+                ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
+                : `<div class="bg-black text-white h-full flex items-center justify-center"><i class="fab fa-youtube fa-2x text-red-600"></i></div>`;
+            
+            return `<div class="bg-white border border-gray-300 box-shadow-custom rounded-t-md overflow-hidden">
+                <div class="bg-gray-100 font-bold px-3 py-2 text-sm border-b">Video</div>
+                <div class="p-2"><div class="aspect-w-16 aspect-h-9 bg-black h-40">${embedHtml}</div></div>
+            </div>`; 
+        }
+        function renderCalendar() { return `<div class="bg-white border border-gray-300 box-shadow-custom rounded-t-md overflow-hidden"><div class="bg-gray-100 font-bold px-3 py-2 text-sm border-b">Lịch</div><div class="p-2 text-xs">15/12: Họp hội đồng</div></div>`; }
+        function renderGallery() { return `<div class="bg-white border border-gray-300 box-shadow-custom rounded-t-md overflow-hidden"><div class="bg-gray-100 font-bold px-3 py-2 text-sm border-b">Thư viện ảnh</div><div class="grid grid-cols-2 gap-1 p-1"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=100" class="h-12 w-full object-cover" loading="lazy"></div></div>`; }
+        
+        function renderFooter() { 
+            const c = db.config || {};
+            const catLinks = db.categories.map(cat => `<a href="#" onclick="viewCategory(${cat.id})" class="hover:text-yellow-300 transition-colors">${cat.name}</a>`).join('<span class="mx-2 text-blue-600">|</span>');
+            return `
+            <footer class="bg-blue-900 text-white text-xs py-6 border-t-4 border-yellow-500 font-sans">
+                <div class="container mx-auto max-w-6xl px-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                        <div class="text-center md:text-left">
+                            <h3 class="font-bold text-sm uppercase text-yellow-300 mb-1">${c.schoolName || 'TRƯỜNG THCS TIÊN HIỆP'}</h3>
+                            <p class="mb-1"><i class="fas fa-map-marker-alt mr-1 text-yellow-500"></i> ${c.address || 'Đang cập nhật'}</p>
+                            <p class="mb-1"><i class="fas fa-phone mr-1 text-yellow-500"></i> ${c.phone || '...'} - <i class="fas fa-envelope mr-1 text-yellow-500"></i> ${c.email || '...'}</p>
+                            <p class="text-blue-300 italic mt-1">${c.footerInfo}</p>
+                        </div>
+                        <div class="text-center md:text-right">
+                            <p class="font-bold text-blue-100">Đơn vị chủ quản: ${c.governingBody || 'Phòng GD&ĐT'}</p>
+                            <p class="text-blue-200 mb-2">${c.platformInfo || 'Hệ thống giáo dục'}</p>
+                            <p>Admin: <span class="text-yellow-300 font-bold">${c.principal || 'Admin'}</span></p>
+                            <div class="mt-3 flex justify-center md:justify-end gap-3"><span class="flex items-center bg-blue-800 border border-blue-600 px-2 py-0.5 rounded text-[10px] text-blue-200"><i class="fas fa-shield-alt text-green-400 mr-1"></i> SSL Secured</span></div>
+                        </div>
+                    </div>
+                    <div class="border-t border-blue-800 pt-3 mt-2 hidden md:block">
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-y-2 text-blue-200 text-[11px]"><span class="font-bold text-yellow-500 mr-2 uppercase">Danh mục:</span><a href="#" onclick="viewCategory(null)" class="hover:text-yellow-300 transition-colors">Trang chủ</a><span class="mx-2 text-blue-600">|</span>${catLinks}</div>
+                    </div>
+                </div>
+            </footer>`; 
+        }
+
+        // --- Admin Panel Functions ---
+        function switchAdminTab(tab) {
+            const c = document.getElementById('admin-content');
+            let h = '';
+            if (tab === 'dashboard') h = `<h3 class="font-bold text-xl mb-4">Tổng quan</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><div class="bg-blue-100 p-4 rounded border">Tin tức: ${db.news.length}</div><div class="bg-green-100 p-4 rounded border">Danh mục: ${db.categories.length}</div></div>`;
+            else if (tab === 'config') { 
+                h = `<h3 class="font-bold mb-4">Cấu hình Website</h3><div class="space-y-3">
+                    <div><label class="text-xs font-bold">Tên trường:</label><input id="c-name" value="${db.config.schoolName}" class="border p-2 w-full text-sm rounded"></div>
+                    <div><label class="text-xs font-bold">Địa chỉ:</label><input id="c-addr" value="${db.config.address}" class="border p-2 w-full text-sm rounded"></div>
+                    <div><label class="text-xs font-bold">Slogan (Banner):</label><input id="c-banner" value="${db.config.bannerText}" class="border p-2 w-full text-sm rounded"></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="text-xs font-bold">Hiệu trưởng:</label><input id="c-principal" value="${db.config.principal}" class="border p-2 w-full text-sm rounded"></div>
+                        <div><label class="text-xs font-bold">Điện thoại:</label><input id="c-phone" value="${db.config.phone}" class="border p-2 w-full text-sm rounded"></div>
+                    </div>
+                    <div><label class="text-xs font-bold">Email:</label><input id="c-email" value="${db.config.email}" class="border p-2 w-full text-sm rounded"></div>
+                    <div><label class="text-xs font-bold">Đơn vị chủ quản:</label><input id="c-governing" value="${db.config.governingBody}" class="border p-2 w-full text-sm rounded"></div>
+                    <div><label class="text-xs font-bold">Thông tin hệ thống:</label><input id="c-platform" value="${db.config.platformInfo}" class="border p-2 w-full text-sm rounded"></div>
+                    <div><label class="text-xs font-bold">Thông tin Footer (Bản quyền):</label><textarea id="c-footer" class="border p-2 w-full text-sm rounded" rows="2">${db.config.footerInfo}</textarea></div>
+                    <div><label class="text-xs font-bold">Thông báo chạy:</label><textarea id="c-marquee" class="border p-2 w-full text-sm rounded" rows="2">${db.config.marqueeText}</textarea></div>
+                    <button onclick="saveConfig()" class="bg-blue-600 text-white px-4 py-2 rounded text-sm font-bold mt-2">Lưu Cấu Hình</button>
+                </div>`; 
+            }
+            else if (tab === 'categories') h = `<h3 class="font-bold mb-4">Menu</h3><div class="flex gap-2 mb-4"><input id="n-cat" placeholder="Tên" class="border p-2 w-full md:w-auto"><button onclick="addCat()" class="bg-green-600 text-white px-4 rounded shrink-0">Thêm</button></div>${db.categories.map((c,i)=>`<div class="flex justify-between border-b p-2 items-center"><span>${c.name}</span><button onclick="delCat(${i}, ${c.id})" class="text-red-500 bg-red-100 p-2 rounded">Xóa</button></div>`).join('')}`;
+            else if (tab === 'videos') {
+                const videos = JSON.parse(db.config.videoList || '[]');
+                h = `<h3 class="font-bold mb-4">Quản lý Video</h3><div class="mb-4 bg-gray-50 p-2 border"><input id="v-title" placeholder="Tiêu đề" class="border p-2 w-full mb-2"><input id="v-url" placeholder="Link Youtube" class="border p-2 w-full mb-2"><button onclick="addVideo()" class="bg-blue-600 text-white px-4 py-2 rounded">Thêm</button></div>${videos.map((v, i) => `<div class="flex justify-between border-b p-2"><div><p class="font-bold">${v.title}</p><small class="truncate block max-w-xs">${v.url}</small></div><button onclick="delVideoCfg(${i})" class="text-red-500">Xóa</button></div>`).join('')}`;
+            }
+            else if (tab === 'news') {
+                h = `
+                <h3 class="font-bold mb-4">Quản lý Tin tức</h3>
+                <div class="mb-4 bg-gray-50 p-4 border rounded shadow-sm ${editingNewsId ? 'border-l-4 border-l-orange-500 bg-orange-50' : 'border-l-4 border-l-blue-500'}">
+                    <h4 class="font-bold text-blue-800 mb-2 uppercase text-xs flex justify-between items-center">
+                        <span>${editingNewsId ? '<i class="fas fa-edit"></i> Đang chỉnh sửa bài viết' : '<i class="fas fa-plus-circle"></i> Đăng tin mới'}</span>
+                        ${editingNewsId ? '<button onclick="cancelEdit()" class="text-red-500 text-[10px] hover:underline">Hủy bỏ</button>' : ''}
+                    </h4>
+                    <input id="n-title" placeholder="Tiêu đề bài viết" class="border p-2 w-full mb-2 text-sm rounded focus:ring-2 focus:ring-blue-300 outline-none">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                        <select id="n-cat-select" class="border p-2 w-full text-sm rounded bg-white"><option value="">-- Chọn chuyên mục --</option>${db.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</select>
+                        <div class="flex flex-col md:flex-row gap-2">
+                            <div class="flex items-center space-x-2 border p-2 rounded bg-white w-full">
+                                <input type="checkbox" id="n-no-image" class="form-checkbox h-4 w-4 text-blue-600">
+                                <label for="n-no-image" class="text-xs md:text-sm font-semibold text-gray-600 cursor-pointer">Không ảnh</label>
+                            </div>
+                            <div class="flex items-center space-x-2 border p-2 rounded bg-white w-full">
+                                <input type="checkbox" id="n-featured" class="form-checkbox h-4 w-4 text-blue-600">
+                                <label for="n-featured" class="text-xs md:text-sm font-semibold text-red-600 cursor-pointer">Nổi Bật</label>
+                            </div>
+                        </div>
+                    </div>
+                    <textarea id="n-sum" placeholder="Tóm tắt nội dung" class="border p-2 w-full mb-2 text-sm rounded focus:ring-2 focus:ring-blue-300 outline-none" rows="3"></textarea>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2"><div><label class="block text-xs font-bold mb-1 text-gray-600">Ảnh đại diện:</label><input type="file" id="n-img" accept="image/*" class="text-sm border w-full p-1 bg-white rounded"></div><div><label class="block text-xs font-bold mb-1 text-gray-600">Tài liệu đính kèm:</label><input type="file" id="n-doc" class="text-sm border w-full p-1 bg-white rounded"></div></div>
+                    
+                    <div><label class="block text-xs font-bold text-gray-700 mb-1">Nội dung chi tiết:</label><textarea id="n-content" placeholder="Nội dung đầy đủ..." class="border p-2 w-full mb-2 text-sm rounded focus:ring-2 focus:ring-blue-300 outline-none h-32"></textarea></div>
+                    <div><label class="block text-xs font-bold text-gray-700 mb-1">Liên kết ngoài:</label><input id="n-link" placeholder="Link (nếu có)..." class="border p-2 w-full mb-2 text-sm rounded focus:ring-2 focus:ring-blue-300 outline-none"></div>
+
+                    ${editingNewsId ? '<p class="text-xs text-orange-600 italic mb-2"><i class="fas fa-info-circle"></i> Để trống ảnh/tài liệu nếu muốn giữ nguyên file cũ.</p>' : ''}
+                    <div class="flex gap-2"><button onclick="saveNews()" class="${editingNewsId ? 'bg-orange-500 hover:bg-orange-600' : 'bg-blue-600 hover:bg-blue-700'} text-white px-4 py-2 rounded text-sm font-bold shadow w-full transition transform active:scale-95">${editingNewsId ? '<i class="fas fa-save mr-1"></i> Lưu thay đổi' : '<i class="fas fa-paper-plane mr-1"></i> Đăng tin'}</button></div>
+                </div>
+                <div class="space-y-2 max-h-96 overflow-y-auto pr-1">${db.news.map((n,i)=>`<div class="flex justify-between items-center border p-2 bg-white rounded shadow-sm hover:shadow-md transition ${n.isFeatured ? 'border-l-4 border-l-red-500' : ''} ${editingNewsId == n.id ? 'ring-2 ring-orange-400 bg-orange-50' : ''}"><div class="flex gap-3 items-center overflow-hidden"><img src="${n.image || 'https://via.placeholder.com/50?text=No+Img'}" class="w-12 h-12 object-cover rounded border shrink-0"><div><p class="font-bold text-sm text-gray-800 truncate max-w-[150px] md:max-w-xs cursor-pointer hover:text-blue-600" onclick="editNews('${n.id}')">${n.title} ${n.isFeatured ? '<span class="text-[10px] bg-red-100 text-red-600 px-1 rounded ml-1">HOT</span>' : ''}</p><div class="flex flex-col md:flex-row md:gap-2 text-xs text-gray-500"><span><i class="far fa-clock"></i> ${n.date || n.created_date}</span><span class="bg-gray-100 px-1 rounded border w-fit">${db.categories.find(c=>c.id==n.categoryId)?.name || 'Chưa phân loại'}</span></div></div></div><div class="flex gap-1 shrink-0"><button onclick="editNews('${n.id}')" class="text-blue-500 hover:bg-blue-100 p-2 rounded-full transition" title="Sửa"><i class="fas fa-edit"></i></button><button onclick="delNews(${i}, '${n.id}')" class="text-red-500 hover:bg-red-100 p-2 rounded-full transition" title="Xóa"><i class="fas fa-trash"></i></button></div></div>`).join('')}</div>`;
+            }
+            c.innerHTML = h;
+            if (tab === 'news' && editingNewsId) {
+                const n = db.news.find(x => x.id == editingNewsId);
+                if(n) {
+                    document.getElementById('n-title').value = n.title; document.getElementById('n-sum').value = n.summary; document.getElementById('n-cat-select').value = n.categoryId || ""; document.getElementById('n-featured').checked = (n.isFeatured == 1);
+                    document.getElementById('n-no-image').checked = (!n.image || n.image === '');
+                    document.getElementById('n-content').value = n.content || '';
+                    document.getElementById('n-link').value = n.link || '';
+                }
+            }
+        }
+
+        async function saveNews() {
+            const t = document.getElementById('n-title').value; const s = document.getElementById('n-sum').value; const cat = document.getElementById('n-cat-select').value; const isFeatured = document.getElementById('n-featured').checked ? 1 : 0; 
+            const noImage = document.getElementById('n-no-image').checked;
+            const content = document.getElementById('n-content').value;
+            const link = document.getElementById('n-link').value;
+            const fImg = document.getElementById('n-img').files[0]; const fDoc = document.getElementById('n-doc').files[0]; 
+            if (!t || !cat) return alert('Vui lòng nhập đủ thông tin!');
+            try {
+                const [imgUrl, docUrl] = await Promise.all([readFile(fImg), readFile(fDoc)]);
+                const now = new Date().toLocaleDateString('vi-VN');
+                
+                let finalImg = imgUrl;
+                if (noImage) {
+                    finalImg = ''; 
+                } else if (!finalImg && !editingNewsId) {
+                     finalImg = 'https://via.placeholder.com/800x400'; 
+                }
+
+                if (editingNewsId) {
+                    const oldNews = db.news.find(x => x.id == editingNewsId); 
+                    if (!noImage && !imgUrl) {
+                        finalImg = oldNews.image;
+                    }
+                    const finalDoc = docUrl || oldNews.document; 
+                    if (USE_SERVER_API) { await fetch(API_URL + '?action=update_news', { method: 'POST', body: JSON.stringify({ id: editingNewsId, title: t, summary: s, image: finalImg, categoryId: cat, document: finalDoc, isFeatured: isFeatured, content: content, link: link }) }); await initApp(); } 
+                    else { const idx = db.news.findIndex(x => x.id == editingNewsId); if (idx !== -1) { db.news[idx].title = t; db.news[idx].summary = s; db.news[idx].categoryId = cat; db.news[idx].image = finalImg; db.news[idx].document = finalDoc; db.news[idx].isFeatured = isFeatured; db.news[idx].content = content; db.news[idx].link = link; localStorage.setItem('tienhiep_db', JSON.stringify(db)); } }
+                    Swal.fire('Thành công', 'Đã cập nhật bài viết!', 'success');
+                } else {
+                    if (USE_SERVER_API) { await fetch(API_URL + '?action=add_news', { method: 'POST', body: JSON.stringify({ title: t, summary: s, image: finalImg, date: now, categoryId: cat, document: docUrl, isFeatured: isFeatured, content: content, link: link }) }); await initApp(); } 
+                    else { db.news.unshift({ id: Date.now(), title: t, summary: s, image: finalImg, date: now, views: 0, categoryId: cat, document: docUrl, isFeatured: isFeatured, content: content, link: link }); localStorage.setItem('tienhiep_db', JSON.stringify(db)); }
+                    Swal.fire('Thành công', 'Đã đăng bài viết mới!', 'success');
+                }
+                editingNewsId = null; switchAdminTab('news'); renderApp();
+            } catch (err) { console.error(err); }
+        }
+
+        function editNews(id) { editingNewsId = id; switchAdminTab('news'); const container = document.getElementById('admin-content'); if(container) container.scrollTop = 0; }
+        function cancelEdit() { editingNewsId = null; switchAdminTab('news'); }
+        const readFile = (file) => new Promise((resolve) => { if (!file) return resolve(null); const r = new FileReader(); r.onload = (e) => resolve(e.target.result); r.readAsDataURL(file); });
+        
+        async function saveConfig() { 
+            db.config.schoolName = document.getElementById('c-name').value; 
+            db.config.address = document.getElementById('c-addr').value; 
+            db.config.bannerText = document.getElementById('c-banner').value; 
+            db.config.principal = document.getElementById('c-principal').value; 
+            db.config.phone = document.getElementById('c-phone').value; 
+            db.config.email = document.getElementById('c-email').value; 
+            db.config.footerInfo = document.getElementById('c-footer').value; 
+            db.config.marqueeText = document.getElementById('c-marquee').value; 
+            db.config.governingBody = document.getElementById('c-governing').value; 
+            db.config.platformInfo = document.getElementById('c-platform').value; 
+
+            if (USE_SERVER_API) { await fetch(API_URL + '?action=save_config', {method:'POST', body:JSON.stringify(db.config)}); } 
+            else { localStorage.setItem('tienhiep_db', JSON.stringify(db)); } 
+            Swal.fire('Thành công', 'Đã lưu cấu hình!', 'success'); renderApp(); 
+        }
+
+        function addVideo() {
+            const title = document.getElementById('v-title').value;
+            const url = document.getElementById('v-url').value;
+            if(!title || !url) return Swal.fire('Lỗi', 'Vui lòng nhập đủ thông tin', 'error');
+            const videos = JSON.parse(db.config.videoList || '[]');
+            videos.push({title, url});
+            db.config.videoList = JSON.stringify(videos);
+            if (USE_SERVER_API) fetch(API_URL + '?action=save_config', {method:'POST', body:JSON.stringify(db.config)});
+            else localStorage.setItem('tienhiep_db', JSON.stringify(db));
+            switchAdminTab('videos');
+            renderApp();
+            Swal.fire({icon: 'success', title: 'Đã thêm video', timer: 1000, showConfirmButton: false});
+        }
+        function delVideoCfg(index) {
+            if(confirm('Xóa video này?')) {
+                const videos = JSON.parse(db.config.videoList || '[]');
+                videos.splice(index, 1);
+                db.config.videoList = JSON.stringify(videos);
+                if (USE_SERVER_API) fetch(API_URL + '?action=save_config', {method:'POST', body:JSON.stringify(db.config)});
+                else localStorage.setItem('tienhiep_db', JSON.stringify(db));
+                switchAdminTab('videos');
+                renderApp();
+            }
+        }
+
+        async function addCat() { const name = document.getElementById('n-cat').value; if (name) { if (USE_SERVER_API) { await fetch(API_URL + '?action=add_category', {method:'POST', body:JSON.stringify({name, parent:'ROOT'})}); initApp(); } else { db.categories.push({id:Date.now(), name, parent:'ROOT'}); localStorage.setItem('tienhiep_db', JSON.stringify(db)); } switchAdminTab('categories'); renderApp(); } }
+        async function delCat(idx, id) { if(confirm('Xóa?')) { if (USE_SERVER_API) { await fetch(API_URL + '?action=delete_category', {method:'POST', body:JSON.stringify({id})}); initApp(); } else { db.categories.splice(idx, 1); localStorage.setItem('tienhiep_db', JSON.stringify(db)); } switchAdminTab('categories'); renderApp(); } }
+        async function delNews(idx, id) { if(confirm('Xóa?')) { if (USE_SERVER_API) { await fetch(API_URL + '?action=delete_news', {method:'POST', body:JSON.stringify({id})}); initApp(); } else { db.news.splice(idx, 1); localStorage.setItem('tienhiep_db', JSON.stringify(db)); } switchAdminTab('news'); renderApp(); } }
+        function toggleAdminModal() { const m = document.getElementById('admin-modal'); m.classList.toggle('opacity-0'); m.classList.toggle('pointer-events-none'); document.body.classList.toggle('modal-active'); if(!m.classList.contains('opacity-0')) switchAdminTab('dashboard'); }
+        function updateDate() { document.getElementById('current-date').innerText = new Date().toLocaleDateString('vi-VN'); }
+        async function handleLogin(e) { e.preventDefault(); const u = document.getElementById('username').value; const p = document.getElementById('password').value; if (USE_SERVER_API) { try { const res = await fetch(API_URL + '?action=login', { method: 'POST', body: JSON.stringify({username: u, password: p}) }); const result = await res.json(); if (result.success) { db.user.isLoggedIn = true; db.user.username = result.username; Swal.fire('Thành công', 'OK', 'success'); renderApp(); } else Swal.fire('Lỗi', result.message, 'error'); } catch(e) { Swal.fire('Lỗi', 'Không thể kết nối API', 'error'); } } else { if (u === 'admin' && p === '123456') { db.user.isLoggedIn = true; db.user.username = u; localStorage.setItem('tienhiep_db', JSON.stringify(db)); Swal.fire('Offline Mode', 'Login OK', 'success'); renderApp(); } else Swal.fire('Lỗi', 'Sai pass (admin/123456)', 'error'); } }
+        async function handleLogout() { if(confirm('Đăng xuất?')) { if (USE_SERVER_API) { try { await fetch(API_URL + '?action=logout'); } catch(e){} } db.user.isLoggedIn = false; if(!USE_SERVER_API) localStorage.setItem('tienhiep_db', JSON.stringify(db)); renderApp(); } }
+
+        initApp();
+    </script>
+</body>
+</html>
